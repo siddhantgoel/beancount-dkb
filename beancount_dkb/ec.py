@@ -247,13 +247,13 @@ class ECImporter(Importer):
             if key.startswith("Von"):
                 self._date_from = (
                     datetime.strptime(value.value, "%d.%m.%Y")
-                    .astimezone(ZoneInfo("Europe/Berlin"))
+                    .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                     .date()
                 )
             elif key.startswith("Bis"):
                 self._date_to = (
                     datetime.strptime(value.value, "%d.%m.%Y")
-                    .astimezone(ZoneInfo("Europe/Berlin"))
+                    .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                     .date()
                 )
             elif key.startswith("Kontostand vom"):
@@ -269,5 +269,5 @@ class ECImporter(Importer):
                 )
                 self._balance_date = datetime.strptime(
                     key.removeprefix("Kontostand vom ").removesuffix(":"), "%d.%m.%Y"
-                ).astimezone(ZoneInfo("Europe/Berlin")).date() + timedelta(days=1)
+                ).replace(tzinfo=ZoneInfo("Europe/Berlin")).date() + timedelta(days=1)
                 self._closing_balance_index = value.line_index
