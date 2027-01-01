@@ -211,13 +211,13 @@ class CreditImporter(Importer):
             if key.startswith("Von"):
                 self._date_from = (
                     datetime.strptime(value.value, "%d.%m.%Y")
-                    .astimezone(ZoneInfo("Europe/Berlin"))
+                    .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                     .date()
                 )
             elif key.startswith("Bis"):
                 self._date_to = (
                     datetime.strptime(value.value, "%d.%m.%Y")
-                    .astimezone(ZoneInfo("Europe/Berlin"))
+                    .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                     .date()
                 )
             elif key.startswith("Saldo"):
@@ -240,13 +240,13 @@ class CreditImporter(Importer):
                             key.replace("Saldo vom ", "").replace(":", ""),
                             "%d.%m.%Y",
                         )
-                        .astimezone(ZoneInfo("Europe/Berlin"))
+                        .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                         .date()
                     )
             elif key.startswith("Datum"):
                 self._file_date = (
                     datetime.strptime(value.value, "%d.%m.%Y")
-                    .astimezone(ZoneInfo("Europe/Berlin"))
+                    .replace(tzinfo=ZoneInfo("Europe/Berlin"))
                     .date()
                 )
                 self._balance_date = self._file_date + timedelta(days=1)

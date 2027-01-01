@@ -161,7 +161,7 @@ class V1Extractor(BaseExtractor):
     def get_booking_date(self, line: dict[str, str]) -> date:
         return (
             datetime.strptime(line["Buchungstag"], "%d.%m.%Y")
-            .astimezone(ZoneInfo("Europe/Berlin"))
+            .replace(tzinfo=ZoneInfo("Europe/Berlin"))
             .date()
         )
 
@@ -291,7 +291,7 @@ class V2Extractor(BaseExtractor):
     def get_booking_date(self, line: dict[str, str]) -> date:
         return (
             datetime.strptime(line["Buchungsdatum"], "%d.%m.%y")
-            .astimezone(ZoneInfo("Europe/Berlin"))
+            .replace(tzinfo=ZoneInfo("Europe/Berlin"))
             .date()
         )
 
